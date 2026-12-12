@@ -1,0 +1,2982 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>مُحرر حلقات البحث A4 — علي الصالح</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+  <style>
+    :root {
+      --desk-bg: #e8eaef;
+      --surface: #ffffff;
+      --surface-subtle: #f4f5f7;
+      --ink: #18181b;
+      --ink-secondary: #52525b;
+      --ink-muted: #71717a;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --border: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --paper-shadow: 0 2px 6px rgba(15, 23, 42, 0.08), 0 14px 32px rgba(15, 23, 42, 0.11);
+      --header-h: 56px;
+      --strip-h: 44px;
+      --dock-h: 62px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      background: #d8dce3;
+      color: var(--ink);
+      font-family: 'IBM Plex Sans Arabic', 'Cairo', system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+      overscroll-behavior: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Native Mobile App Frame */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      background: var(--desk-bg);
+      position: relative;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 24px 60px rgba(15, 23, 42, 0.16);
+    }
+
+    /* Crisp Top App Bar */
+    .top-bar {
+      height: var(--header-h);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      gap: 8px;
+      flex-shrink: 0;
+      z-index: 30;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--ink);
+      color: #ffffff;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .brand-icon:active {
+      transform: scale(0.95);
+    }
+
+    .brand-text {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .doc-title-input {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      width: 100%;
+      padding: 2px 5px;
+      border-radius: 6px;
+      outline: none;
+      text-overflow: ellipsis;
+    }
+
+    .doc-title-input:focus {
+      background: var(--surface-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .status-line {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      padding-right: 5px;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #16a34a;
+      display: inline-block;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .top-btn {
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.14s ease, transform 0.1s ease;
+    }
+
+    .top-btn:active {
+      transform: scale(0.96);
+    }
+
+    .top-btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+    }
+
+    .top-btn-outline:active {
+      background: var(--surface-subtle);
+    }
+
+    .top-btn-solid {
+      background: var(--accent);
+      color: #ffffff;
+      border: 1px solid var(--accent);
+    }
+
+    .top-btn-solid:active {
+      background: var(--accent-hover);
+    }
+
+    /* Secondary Page & History Strip */
+    .page-strip {
+      height: var(--strip-h);
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      gap: 8px;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .page-pills {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex: 1;
+      padding: 4px 0;
+    }
+
+    .page-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .page-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      border-radius: 7px;
+      padding: 4px 11px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .page-pill.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .page-pill-add {
+      background: var(--surface);
+      color: var(--accent);
+      border-color: var(--accent-border);
+      font-weight: 700;
+    }
+
+    .strip-tools {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .mini-icon-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .mini-icon-btn:active {
+      background: var(--surface-subtle);
+    }
+
+    .mini-icon-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* Architectural Studio Desk Workspace */
+    .workspace {
+      flex: 1;
+      overflow: auto;
+      position: relative;
+      padding: 12px 10px 88px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-color: var(--desk-bg);
+      background-image: radial-gradient(#cbd2dc 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    .workspace-meta {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--ink-secondary);
+      margin-bottom: 10px;
+      padding: 0 2px;
+      gap: 6px;
+    }
+
+    .meta-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-weight: 600;
+      font-size: 10.5px;
+      color: var(--ink-secondary);
+    }
+
+    /* A4 Scaling Container */
+    .a4-scaler {
+      position: relative;
+      margin: 0 auto;
+      transition: width 0.16s ease, height 0.16s ease;
+    }
+
+    /* True A4 Sheet: 794px x 1123px (96 DPI) */
+    .a4-page {
+      width: 794px;
+      height: 1123px;
+      background: #ffffff;
+      position: relative;
+      transform-origin: top right;
+      box-shadow: var(--paper-shadow);
+      border-radius: 2px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 68px 72px 62px;
+      color: #1f2937;
+      --doc-primary: #1e3a5f;
+      --doc-accent: #0f766e;
+      --doc-muted: #64748b;
+    }
+
+    .a4-page.theme-navy-teal { --doc-primary: #1e3a5f; --doc-accent: #0f766e; }
+    .a4-page.theme-royal-blue { --doc-primary: #1d4ed8; --doc-accent: #0369a1; }
+    .a4-page.theme-emerald { --doc-primary: #065f46; --doc-accent: #047857; }
+    .a4-page.theme-burgundy { --doc-primary: #7f1d1d; --doc-accent: #9a3412; }
+    .a4-page.theme-classic { --doc-primary: #111827; --doc-accent: #374151; }
+
+    /* Clean Empty Placeholders (Never Printed) */
+    [data-placeholder]:empty::before {
+      content: attr(data-placeholder);
+      color: #9ca3af;
+      font-weight: 400;
+      pointer-events: none;
+    }
+
+    /* A4 Borders */
+    .a4-border-frame {
+      position: absolute;
+      inset: 28px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .a4-page.border-none .a4-border-frame { display: none; }
+    .a4-page.border-minimal .a4-border-frame {
+      border: 1.5px solid color-mix(in srgb, var(--doc-accent) 42%, transparent);
+    }
+    .a4-page.border-double .a4-border-frame {
+      border: 4px double var(--doc-primary);
+    }
+    .a4-page.border-corners .a4-border-frame {
+      border: 1px solid #e2e8f0;
+    }
+    .a4-page.border-corners .a4-border-frame::before,
+    .a4-page.border-corners .a4-border-frame::after {
+      content: '';
+      position: absolute;
+      width: 42px;
+      height: 42px;
+      border-color: var(--doc-accent);
+      border-style: solid;
+    }
+    .a4-page.border-corners .a4-border-frame::before {
+      top: -2px;
+      right: -2px;
+      border-width: 3.5px 3.5px 0 0;
+    }
+    .a4-page.border-corners .a4-border-frame::after {
+      bottom: -2px;
+      left: -2px;
+      border-width: 0 0 3.5px 3.5px;
+    }
+
+    /* Academic Cover Page */
+    .cover-layout {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 24px 18px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .cover-editable {
+      outline: none;
+      border-radius: 6px;
+      padding: 4px 12px;
+      min-width: 180px;
+      min-height: 30px;
+      max-width: 100%;
+      transition: background 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .cover-editable:hover,
+    .cover-editable:focus {
+      background: rgba(29, 78, 216, 0.05);
+      box-shadow: 0 0 0 1.5px rgba(29, 78, 216, 0.35);
+    }
+
+    .cover-uni {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--doc-primary);
+      margin-bottom: 6px;
+    }
+
+    .cover-faculty {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--doc-muted);
+      margin-bottom: 10px;
+    }
+
+    .cover-badge {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--doc-accent);
+      margin-bottom: 24px;
+    }
+
+    .cover-divider {
+      width: 88%;
+      height: 3px;
+      background: var(--doc-accent);
+      margin: 6px 0 42px;
+    }
+
+    .cover-title {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--doc-primary);
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    .cover-subtitle {
+      font-size: 17.5px;
+      line-height: 1.85;
+      color: #475569;
+      max-width: 600px;
+      margin-bottom: 22px;
+    }
+
+    .cover-axes {
+      font-size: 16px;
+      line-height: 1.8;
+      color: #64748b;
+      max-width: 580px;
+      margin-bottom: 48px;
+    }
+
+    .cover-meta-group {
+      margin-bottom: 26px;
+    }
+
+    .cover-meta-label {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--doc-accent);
+      margin-bottom: 4px;
+    }
+
+    .cover-meta-value {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--doc-primary);
+    }
+
+    .cover-footer-meta {
+      margin-top: auto;
+      padding-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: #64748b;
+      font-size: 16.5px;
+      font-weight: 600;
+    }
+
+    /* Content Page Blocks */
+    .content-blocks {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .doc-block {
+      position: relative;
+      border-radius: 6px;
+      padding: 6px 10px;
+      border: 1.5px solid transparent;
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .doc-block.selected {
+      border-color: var(--accent);
+      background: rgba(29, 78, 216, 0.025);
+    }
+
+    .block-toolbar {
+      display: none;
+      position: absolute;
+      top: -38px;
+      left: 4px;
+      background: var(--ink);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 3px;
+      gap: 3px;
+      z-index: 30;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+    }
+
+    .doc-block.selected .block-toolbar {
+      display: flex;
+      align-items: center;
+    }
+
+    .blk-btn {
+      border: none;
+      background: transparent;
+      color: #ffffff;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 6px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: inherit;
+    }
+
+    .blk-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .blk-btn-del {
+      color: #fca5a5;
+    }
+
+    .blk-btn-del:hover {
+      background: rgba(220, 38, 38, 0.85);
+      color: #ffffff;
+    }
+
+    .block-editable {
+      outline: none;
+      word-break: break-word;
+      min-height: 26px;
+    }
+
+    .block-h1 .block-editable {
+      font-weight: 800;
+      color: var(--doc-primary);
+      border-right: 4px solid var(--doc-accent);
+      padding-right: 12px;
+    }
+
+    .block-h2 .block-editable {
+      font-weight: 700;
+      color: var(--doc-accent);
+    }
+
+    .block-p .block-editable {
+      color: #1f2937;
+    }
+
+    .block-ref .block-editable {
+      color: #334155;
+      background: #f8fafc;
+      border-right: 3px solid var(--doc-primary);
+      padding: 8px 12px;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .block-divider-line {
+      height: 2px;
+      background: var(--doc-accent);
+      opacity: 0.65;
+      margin: 10px 0;
+    }
+
+    .block-list {
+      margin: 0;
+      padding-right: 26px;
+      outline: none;
+    }
+
+    .block-list li {
+      margin-bottom: 6px;
+    }
+
+    .block-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0;
+    }
+
+    .block-table th,
+    .block-table td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+      text-align: right;
+      outline: none;
+    }
+
+    .block-table th {
+      background: color-mix(in srgb, var(--doc-primary) 9%, #ffffff);
+      color: var(--doc-primary);
+      font-weight: 700;
+    }
+
+    /* Quick Inline Add Row on Content Pages (Hidden in Print/Export) */
+    .quick-add-row {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0.72;
+      transition: opacity 0.15s ease;
+    }
+
+    .quick-add-row:hover {
+      opacity: 1;
+    }
+
+    .quick-add-pill {
+      border: 1px dashed #94a3b8;
+      background: #f8fafc;
+      color: #475569;
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .quick-add-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Page Footer */
+    .a4-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid #e2e8f0;
+      text-align: center;
+      font-size: 14px;
+      color: #64748b;
+      font-weight: 600;
+      position: relative;
+      z-index: 5;
+    }
+
+    /* Movable Overlays (Stamps & Images) */
+    .overlay-item {
+      position: absolute;
+      z-index: 25;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      border: 1.5px dashed transparent;
+      border-radius: 6px;
+      padding: 4px;
+      transition: border-color 0.12s ease;
+    }
+
+    .overlay-item:active {
+      cursor: grabbing;
+    }
+
+    .overlay-item.selected {
+      border-color: var(--accent);
+      background: rgba(29, 78, 216, 0.05);
+    }
+
+    .overlay-item img,
+    .overlay-item svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      pointer-events: none;
+    }
+
+    .overlay-drag-badge {
+      display: none;
+      position: absolute;
+      top: -24px;
+      right: 0;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 5px;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .overlay-item.selected .overlay-drag-badge {
+      display: block;
+    }
+
+    /* Floating Overlay Controls Bar */
+    .overlay-controls-bar {
+      position: fixed;
+      bottom: calc(var(--dock-h) + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 20px);
+      max-width: 496px;
+      background: var(--ink);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 10px 14px;
+      z-index: 45;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .overlay-controls-bar.show {
+      display: flex;
+    }
+
+    .ov-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .ov-row input[type="range"] {
+      flex: 1;
+      accent-color: #60a5fa;
+    }
+
+    /* Clean Bottom Sheet Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 24, 27, 0.32);
+      z-index: 48;
+      display: none;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .tool-drawer {
+      position: fixed;
+      bottom: var(--dock-h);
+      left: 50%;
+      transform: translateX(-50%) translateY(115%);
+      width: 100%;
+      max-width: 520px;
+      max-height: 64dvh;
+      background: var(--surface);
+      border-radius: 16px 16px 0 0;
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.14);
+      z-index: 50;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .tool-drawer.open {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .drawer-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .drawer-close {
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .drawer-body {
+      padding: 14px 16px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+
+    .chip-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 9px;
+      padding: 9px 8px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.12s ease;
+    }
+
+    .chip-btn:active {
+      background: var(--surface-subtle);
+    }
+
+    .chip-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .chip-btn-row {
+      flex-direction: row;
+      padding: 9px 11px;
+    }
+
+    .primary-action-btn {
+      border: 1px solid var(--ink);
+      border-radius: 9px;
+      padding: 11px 14px;
+      background: var(--ink);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .primary-action-btn:active {
+      opacity: 0.9;
+    }
+
+    .accent-action-btn {
+      border: 1px solid var(--accent);
+      border-radius: 9px;
+      padding: 11px 14px;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .secondary-action-btn {
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 10px 14px;
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .secondary-action-btn:active {
+      background: var(--surface-subtle);
+    }
+
+    .text-input, .select-input {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-family: inherit;
+      font-size: 12.5px;
+      color: var(--ink);
+      background: var(--surface);
+      outline: none;
+    }
+
+    .text-input:focus, .select-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.14);
+    }
+
+    .swatch-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .color-swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 1px #cbd5e1;
+      cursor: pointer;
+    }
+
+    .color-swatch.active {
+      box-shadow: 0 0 0 2.5px var(--accent);
+      transform: scale(1.08);
+    }
+
+    /* Native Bottom Tab Bar */
+    .bottom-dock {
+      height: var(--dock-h);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      padding: 4px 6px;
+      flex-shrink: 0;
+      z-index: 60;
+    }
+
+    .dock-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 2px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: color 0.12s ease, background 0.12s ease;
+    }
+
+    .dock-btn.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .dock-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Subtle Authentic Developer Footer */
+    .dev-footer {
+      margin-top: 16px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+    }
+
+    .dev-footer strong {
+      color: var(--ink);
+    }
+
+    .dev-link-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Modal Dialog */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 24, 27, 0.45);
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: right;
+    }
+
+    .modal-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .modal-text {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.75;
+      margin: 0;
+      white-space: pre-line;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      background: var(--ink);
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Saved Docs List */
+    .doc-item-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+    }
+
+    .doc-item-card.current {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .stamp-panel {
+      background: var(--surface-subtle);
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    /* Print Styles (Clean A4 PDF Output) */
+    #printContainer {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+      html, body {
+        height: auto;
+        overflow: visible;
+        background: #ffffff;
+      }
+      .app-shell, .toast, .modal-overlay, .drawer-backdrop, .tool-drawer, .overlay-controls-bar {
+        display: none !important;
+      }
+      #printContainer {
+        display: block !important;
+      }
+      #printContainer .a4-page {
+        transform: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        page-break-after: always;
+        break-after: page;
+        margin: 0 !important;
+      }
+      #printContainer .block-toolbar,
+      #printContainer .overlay-drag-badge,
+      #printContainer .quick-add-row {
+        display: none !important;
+      }
+      #printContainer [data-placeholder]:empty::before {
+        content: '' !important;
+      }
+      #printContainer .doc-block.selected,
+      #printContainer .overlay-item.selected {
+        border-color: transparent !important;
+        background: transparent !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand-block">
+        <button class="brand-icon" id="btnAboutDev" title="عن المطور" aria-label="عن المطور">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+        </button>
+        <div class="brand-text">
+          <input type="text" id="docTitleInput" class="doc-title-input" value="" placeholder="اسم ملف البحث..." aria-label="اسم ملف البحث" />
+          <div class="status-line">
+            <span class="status-dot" id="saveDot"></span>
+            <span id="saveStatusText">محفوظ تلقائياً على جهازك</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="top-btn top-btn-outline" id="btnQuickSavePage" title="حفظ الصفحة الحالية">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+          <span>حفظ صفحة</span>
+        </button>
+        <button class="top-btn top-btn-solid" id="btnQuickSaveFile" title="حفظ وتصدير الملف">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span>حفظ ملف</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Page Navigation Strip -->
+    <div class="page-strip">
+      <div class="page-pills" id="pagePills"></div>
+      <div class="strip-tools">
+        <button class="mini-icon-btn" id="btnUndo" title="تراجع" aria-label="تراجع">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"></path><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path></svg>
+        </button>
+        <button class="mini-icon-btn" id="btnRedo" title="إعادة" aria-label="إعادة">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7v6h-6"></path><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"></path></svg>
+        </button>
+        <button class="mini-icon-btn" id="btnZoomCycle" title="تكبير أو ملائمة الشاشة" aria-label="تغيير التكبير">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Scrollable A4 Workspace -->
+    <main class="workspace" id="workspace">
+      <div class="workspace-meta">
+        <span class="meta-tag">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          <span>خصوصية كاملة · محفوظ على جهازك فقط</span>
+        </span>
+        <span class="meta-tag" id="docStatsChip">0 كلمة · 2 صفحات A4</span>
+      </div>
+
+      <div class="a4-scaler" id="a4Scaler">
+        <div class="a4-page theme-navy-teal border-minimal" id="a4Page"></div>
+      </div>
+
+      <!-- Understated Developer Signature -->
+      <div class="dev-footer">
+        <div>تطوير <strong>علي الصالح</strong> · طالب كلية تطبيقية (سنة أولى)</div>
+        <button class="dev-link-btn" id="btnDevDetails">عن المطور</button>
+      </div>
+    </main>
+
+    <!-- Floating Controls for Selected Stamp/Image -->
+    <div class="overlay-controls-bar" id="overlayControlsBar">
+      <div class="ov-row">
+        <strong style="font-size:12px;">تعديل الطابع / الصورة (اسحب بإصبعك للتحريك)</strong>
+        <button class="blk-btn blk-btn-del" id="btnDeleteOverlay" title="حذف">حذف</button>
+      </div>
+      <div class="ov-row">
+        <span style="min-width:46px;">الحجم</span>
+        <input type="range" id="ovSizeRange" min="60" max="520" value="150" />
+        <span id="ovSizeVal" style="min-width:40px; text-align:left;">150px</span>
+      </div>
+      <div class="ov-row">
+        <span style="min-width:46px;">التدوير</span>
+        <input type="range" id="ovRotateRange" min="-45" max="45" value="0" />
+        <span id="ovRotateVal" style="min-width:40px; text-align:left;">0°</span>
+      </div>
+      <div class="ov-row">
+        <span style="min-width:46px;">الشفافية</span>
+        <input type="range" id="ovOpacityRange" min="25" max="100" value="100" />
+        <span id="ovOpacityVal" style="min-width:40px; text-align:left;">100%</span>
+      </div>
+    </div>
+
+    <!-- Drawer Backdrop & Slide-Up Tool Drawer -->
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <section class="tool-drawer" id="toolDrawer" aria-hidden="true">
+      <div class="drawer-header">
+        <div class="drawer-title" id="drawerTitle">الأدوات</div>
+        <button class="drawer-close" id="btnCloseDrawer" aria-label="إغلاق">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+    </section>
+
+    <!-- Bottom Navigation Dock -->
+    <nav class="bottom-dock" aria-label="شريط الأدوات السفلي">
+      <button class="dock-btn" data-tab="format">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>
+        <span>الخط والنص</span>
+      </button>
+      <button class="dock-btn" data-tab="insert">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+        <span>إضافة وطابع</span>
+      </button>
+      <button class="dock-btn" data-tab="cover">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+        <span>الغلاف والإطار</span>
+      </button>
+      <button class="dock-btn" data-tab="docs">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+        <span>الصفحات وبحوثي</span>
+      </button>
+      <button class="dock-btn" data-tab="export">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        <span>حفظ وتصدير</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Hidden File Inputs -->
+  <input type="file" id="imageFileInput" accept="image/*" style="display:none" />
+  <input type="file" id="jsonImportInput" accept=".json,application/json" style="display:none" />
+
+  <!-- Printable Container (All A4 Pages) -->
+  <div id="printContainer"></div>
+
+  <!-- In-Page Modal -->
+  <div class="modal-overlay" id="appModal">
+    <div class="modal-card">
+      <h3 class="modal-title" id="modalTitle"></h3>
+      <p class="modal-text" id="modalText"></p>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'ali_word_a4_studio_v2';
+      const A4_WIDTH = 794;
+      const A4_HEIGHT = 1123;
+
+      const FONTS = [
+        { id: 'Cairo', label: 'القاهرة (Cairo)' },
+        { id: 'Tajawal', label: 'تجوّل (Tajawal)' },
+        { id: 'Amiri', label: 'الأميري (أكاديمي)' },
+        { id: 'Almarai', label: 'المراعي (Almarai)' },
+        { id: 'IBM Plex Sans Arabic', label: 'آي بي إم (رسمي)' }
+      ];
+
+      const THEMES = [
+        { id: 'navy-teal', label: 'كحلي وفيروزي', p: '#1e3a5f', a: '#0f766e' },
+        { id: 'royal-blue', label: 'أزرق أكاديمي', p: '#1d4ed8', a: '#0369a1' },
+        { id: 'emerald', label: 'أخضر زمردي', p: '#065f46', a: '#047857' },
+        { id: 'burgundy', label: 'عنابي كلاسيكي', p: '#7f1d1d', a: '#9a3412' },
+        { id: 'classic', label: 'أسود رسمي', p: '#111827', a: '#374151' }
+      ];
+
+      const BORDERS = [
+        { id: 'none', label: 'بدون' },
+        { id: 'minimal', label: 'بسيط' },
+        { id: 'double', label: 'مزدوج' },
+        { id: 'corners', label: 'زوايا' }
+      ];
+
+      const TEXT_COLORS = ['#1f2937', '#1e3a5f', '#0f766e', '#1d4ed8', '#7f1d1d', '#065f46', '#475569', '#000000'];
+
+      let appState = null;
+      let activePageIndex = 0;
+      let selectedBlockId = null;
+      let selectedOverlayId = null;
+      let activeDrawerTab = null;
+      let zoomMode = 'fit';
+      let currentScale = 0.45;
+      let undoStack = [];
+      let redoStack = [];
+      let toastTimer = null;
+      let saveTimer = null;
+
+      function uid(prefix) {
+        return prefix + '_' + Math.random().toString(36).slice(2, 9);
+      }
+
+      /* Clean Empty-Ready Academic Template (Student fills in their own details) */
+      function createBlankDoc(customTitle) {
+        return {
+          id: uid('doc'),
+          title: customTitle || 'حلقة بحث جديدة',
+          updatedAt: Date.now(),
+          theme: 'navy-teal',
+          border: 'minimal',
+          fontFamily: 'Cairo',
+          baseFontSize: 16,
+          lineHeight: 1.85,
+          footerText: '',
+          showPageNumbers: true,
+          cover: {
+            university: '',
+            faculty: '',
+            badge: '',
+            title: '',
+            subtitle: '',
+            axes: '',
+            studentLabel: 'إعداد الطالب',
+            studentName: '',
+            supervisorLabel: 'إشراف الدكتور',
+            supervisorName: '',
+            subject: '',
+            year: ''
+          },
+          pages: [
+            {
+              id: uid('pg'),
+              type: 'cover',
+              title: 'الغلاف',
+              blocks: [],
+              overlays: []
+            },
+            {
+              id: uid('pg'),
+              type: 'content',
+              title: 'صفحة 2',
+              blocks: [
+                { id: uid('b'), type: 'h1', text: '', placeholder: 'اكتب العنوان الرئيسي هنا (مثال: مقدمة)', align: 'right', size: 21, color: '', bold: true, italic: false, underline: false },
+                { id: uid('b'), type: 'p', text: '', placeholder: 'انقر هنا وابدأ بكتابة نص حلقة البحث بحرية...', align: 'justify', size: 16, color: '', bold: false, italic: false, underline: false }
+              ],
+              overlays: []
+            }
+          ]
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.docs) && parsed.docs.length > 0) {
+              appState = parsed;
+              if (!appState.docs.some(d => d.id === appState.activeDocId)) {
+                appState.activeDocId = appState.docs[0].id;
+              }
+              return;
+            }
+          }
+        } catch (_) {
+          // Storage unavailable, fallback to in-memory
+        }
+        const doc = createBlankDoc();
+        appState = { activeDocId: doc.id, docs: [doc] };
+      }
+
+      function saveState(showFeedback) {
+        const doc = getDoc();
+        if (doc) doc.updatedAt = Date.now();
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+          document.getElementById('saveStatusText').textContent = 'محفوظ تلقائياً على جهازك';
+          document.getElementById('saveDot').style.background = '#16a34a';
+        } catch (_) {
+          document.getElementById('saveStatusText').textContent = 'حفظ مؤقت في الجلسة';
+          document.getElementById('saveDot').style.background = '#d97706';
+        }
+        if (showFeedback) {
+          showToast('تم حفظ التعديلات على جهازك');
+        }
+      }
+
+      function scheduleAutoSave() {
+        document.getElementById('saveStatusText').textContent = 'جاري الحفظ...';
+        document.getElementById('saveDot').style.background = '#2563eb';
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => saveState(false), 350);
+      }
+
+      function pushUndo() {
+        const doc = getDoc();
+        if (!doc) return;
+        undoStack.push(JSON.stringify(doc));
+        if (undoStack.length > 30) undoStack.shift();
+        redoStack = [];
+        updateHistoryBtns();
+      }
+
+      function performUndo() {
+        if (undoStack.length === 0) return;
+        const currentDoc = getDoc();
+        redoStack.push(JSON.stringify(currentDoc));
+        const prev = JSON.parse(undoStack.pop());
+        const idx = appState.docs.findIndex(d => d.id === appState.activeDocId);
+        if (idx !== -1) {
+          appState.docs[idx] = prev;
+          if (activePageIndex >= prev.pages.length) activePageIndex = prev.pages.length - 1;
+          selectedBlockId = null;
+          selectedOverlayId = null;
+          saveState(false);
+          renderAll();
+          showToast('تم التراجع');
+        }
+        updateHistoryBtns();
+      }
+
+      function performRedo() {
+        if (redoStack.length === 0) return;
+        const currentDoc = getDoc();
+        undoStack.push(JSON.stringify(currentDoc));
+        const next = JSON.parse(redoStack.pop());
+        const idx = appState.docs.findIndex(d => d.id === appState.activeDocId);
+        if (idx !== -1) {
+          appState.docs[idx] = next;
+          if (activePageIndex >= next.pages.length) activePageIndex = next.pages.length - 1;
+          selectedBlockId = null;
+          selectedOverlayId = null;
+          saveState(false);
+          renderAll();
+          showToast('تمت الإعادة');
+        }
+        updateHistoryBtns();
+      }
+
+      function updateHistoryBtns() {
+        const u = document.getElementById('btnUndo');
+        const r = document.getElementById('btnRedo');
+        if (u) u.disabled = undoStack.length === 0;
+        if (r) r.disabled = redoStack.length === 0;
+      }
+
+      function getDoc() {
+        return appState.docs.find(d => d.id === appState.activeDocId) || appState.docs[0];
+      }
+
+      function getPage() {
+        const doc = getDoc();
+        if (activePageIndex < 0 || activePageIndex >= doc.pages.length) activePageIndex = 0;
+        return doc.pages[activePageIndex];
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+      }
+
+      function openModal(title, text, buttons) {
+        document.getElementById('modalTitle').textContent = title;
+        document.getElementById('modalText').textContent = text;
+        const actions = document.getElementById('modalActions');
+        actions.innerHTML = '';
+        buttons.forEach(b => {
+          const btn = document.createElement('button');
+          btn.className = b.primary ? 'primary-action-btn' : 'secondary-action-btn';
+          btn.style.flex = '1';
+          btn.textContent = b.label;
+          btn.addEventListener('click', () => {
+            closeModal();
+            if (b.onClick) b.onClick();
+          });
+          actions.appendChild(btn);
+        });
+        document.getElementById('appModal').classList.add('open');
+      }
+
+      function closeModal() {
+        document.getElementById('appModal').classList.remove('open');
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      /* Build Academic Stamp SVG (Clean Geometric Ornaments, Zero Emojis) */
+      function buildStampSvg(ov) {
+        const color = ov.color || '#1e3a5f';
+        const mainText = escapeHtml(ov.mainText || 'اسم الجامعة');
+        const subText = escapeHtml(ov.subText || 'الكلية / القسم');
+        const bottomText = escapeHtml(ov.bottomText || 'حلقة بحث');
+
+        if (ov.stampStyle === 'rect') {
+          return `<svg viewBox="0 0 260 110" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="6" width="248" height="98" rx="8" fill="none" stroke="${color}" stroke-width="4.5"/>
+            <rect x="13" y="13" width="234" height="84" rx="5" fill="none" stroke="${color}" stroke-width="1.5" stroke-dasharray="5 3"/>
+            <text x="130" y="44" text-anchor="middle" fill="${color}" font-family="Cairo, sans-serif" font-size="21" font-weight="800">${mainText}</text>
+            <text x="130" y="71" text-anchor="middle" fill="${color}" font-family="Cairo, sans-serif" font-size="14" font-weight="700">${subText}</text>
+            <text x="130" y="89" text-anchor="middle" fill="${color}" font-family="Cairo, sans-serif" font-size="11" font-weight="600">${bottomText}</text>
+          </svg>`;
+        }
+
+        if (ov.stampStyle === 'badge') {
+          return `<svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="110,12 134,32 166,26 176,56 206,72 196,104 210,136 184,156 180,188 146,192 124,214 94,202 64,212 48,182 18,172 24,140 10,110 30,84 28,50 60,42 78,16 108,24" fill="none" stroke="${color}" stroke-width="3.5"/>
+            <circle cx="110" cy="112" r="70" fill="none" stroke="${color}" stroke-width="2"/>
+            <text x="110" y="96" text-anchor="middle" fill="${color}" font-family="Cairo, sans-serif" font-size="17" font-weight="800">${mainText}</text>
+            <line x1="60" y1="108" x2="160" y2="108" stroke="${color}" stroke-width="1.6"/>
+            <text x="110" y="130" text-anchor="middle" fill="${color}" font-family="Cairo, sans-serif" font-size="13" font-weight="700">${subText}</text>
+            <text x="110" y="150" text-anchor="middle" fill="${color}" font-family="Cairo, sans-serif" font-size="11" font-weight="600">${bottomText}</text>
+          </svg>`;
+        }
+
+        return `<svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="110" cy="110" r="102" fill="none" stroke="${color}" stroke-width="4.5"/>
+          <circle cx="110" cy="110" r="93" fill="none" stroke="${color}" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <circle cx="110" cy="110" r="64" fill="none" stroke="${color}" stroke-width="2"/>
+          <text x="110" y="42" text-anchor="middle" fill="${color}" font-family="Cairo, sans-serif" font-size="14" font-weight="800">${mainText}</text>
+          <text x="110" y="106" text-anchor="middle" fill="${color}" font-family="Cairo, sans-serif" font-size="16" font-weight="800">${subText}</text>
+          <line x1="64" y1="118" x2="156" y2="118" stroke="${color}" stroke-width="1.8"/>
+          <text x="110" y="139" text-anchor="middle" fill="${color}" font-family="Cairo, sans-serif" font-size="12" font-weight="700">${bottomText}</text>
+          <polygon points="110,178 114,184 110,190 106,184" fill="${color}"/>
+          <polygon points="94,179 97,183 94,187 91,183" fill="${color}"/>
+          <polygon points="126,179 129,183 126,187 123,183" fill="${color}"/>
+        </svg>`;
+      }
+
+      function updateA4Scale() {
+        const ws = document.getElementById('workspace');
+        const scaler = document.getElementById('a4Scaler');
+        const page = document.getElementById('a4Page');
+        if (!ws || !scaler || !page) return;
+
+        const availW = Math.max(280, ws.clientWidth - 20);
+        const fitRatio = Math.min(availW / A4_WIDTH, 1);
+
+        if (zoomMode === 'fit') {
+          currentScale = fitRatio;
+        } else {
+          currentScale = Math.min(fitRatio * parseFloat(zoomMode), 1.15);
+        }
+
+        page.style.transform = `scale(${currentScale})`;
+        scaler.style.width = Math.round(A4_WIDTH * currentScale) + 'px';
+        scaler.style.height = Math.round(A4_HEIGHT * currentScale) + 'px';
+      }
+
+      function renderPagePills() {
+        const doc = getDoc();
+        const container = document.getElementById('pagePills');
+        container.innerHTML = '';
+
+        doc.pages.forEach((pg, idx) => {
+          const btn = document.createElement('button');
+          btn.className = 'page-pill' + (idx === activePageIndex ? ' active' : '');
+          btn.textContent = pg.type === 'cover' ? 'الغلاف' : `صفحة ${idx + 1}`;
+          btn.addEventListener('click', () => {
+            activePageIndex = idx;
+            selectedBlockId = null;
+            selectedOverlayId = null;
+            renderAll();
+          });
+          container.appendChild(btn);
+        });
+
+        const addBtn = document.createElement('button');
+        addBtn.className = 'page-pill page-pill-add';
+        addBtn.textContent = '+ صفحة';
+        addBtn.addEventListener('click', addNewPage);
+        container.appendChild(addBtn);
+      }
+
+      function addNewPage() {
+        pushUndo();
+        const doc = getDoc();
+        const num = doc.pages.length + 1;
+        doc.pages.push({
+          id: uid('pg'),
+          type: 'content',
+          title: `صفحة ${num}`,
+          blocks: [
+            { id: uid('b'), type: 'h1', text: '', placeholder: 'عنوان القسم الجديد...', align: 'right', size: 20, color: '', bold: true, italic: false, underline: false },
+            { id: uid('b'), type: 'p', text: '', placeholder: 'اكتب محتوى هذه الصفحة هنا...', align: 'justify', size: doc.baseFontSize || 16, color: '', bold: false, italic: false, underline: false }
+          ],
+          overlays: []
+        });
+        activePageIndex = doc.pages.length - 1;
+        selectedBlockId = null;
+        selectedOverlayId = null;
+        saveState(false);
+        renderAll();
+        showToast(`تمت إضافة صفحة ${num}`);
+      }
+
+      function updateStats() {
+        const doc = getDoc();
+        let text = [
+          doc.cover.university, doc.cover.faculty, doc.cover.badge,
+          doc.cover.title, doc.cover.subtitle, doc.cover.axes,
+          doc.cover.studentName, doc.cover.supervisorName, doc.cover.subject
+        ].join(' ');
+
+        doc.pages.forEach(pg => {
+          (pg.blocks || []).forEach(b => {
+            if (b.text) text += ' ' + b.text;
+            if (b.items) text += ' ' + b.items.join(' ');
+            if (b.rows) b.rows.forEach(r => { text += ' ' + r.join(' '); });
+          });
+        });
+
+        const words = text.trim().split(/\s+/).filter(Boolean).length;
+        document.getElementById('docStatsChip').textContent = `${words} كلمة · ${doc.pages.length} صفحات A4`;
+      }
+
+      function renderPageInto(pageEl, doc, pageObj, pageIndex, isPrint) {
+        pageEl.className = `a4-page theme-${doc.theme || 'navy-teal'} border-${doc.border || 'minimal'}`;
+        pageEl.style.fontFamily = `'${doc.fontFamily || 'Cairo'}', 'Cairo', sans-serif`;
+        pageEl.innerHTML = '';
+
+        const frame = document.createElement('div');
+        frame.className = 'a4-border-frame';
+        pageEl.appendChild(frame);
+
+        if (pageObj.type === 'cover') {
+          const wrap = document.createElement('div');
+          wrap.className = 'cover-layout';
+
+          const makeCoverField = (cls, key, ph) => {
+            const el = document.createElement('div');
+            el.className = cls + (isPrint ? '' : ' cover-editable');
+            el.textContent = doc.cover[key] || '';
+            if (!isPrint && ph) el.setAttribute('data-placeholder', ph);
+            if (!isPrint) {
+              el.contentEditable = 'true';
+              el.addEventListener('input', () => {
+                doc.cover[key] = el.textContent;
+                if (key === 'title' && el.textContent.trim()) {
+                  doc.title = el.textContent.trim();
+                  document.getElementById('docTitleInput').value = doc.title;
+                }
+                updateStats();
+                scheduleAutoSave();
+              });
+            }
+            return el;
+          };
+
+          wrap.appendChild(makeCoverField('cover-uni', 'university', 'اسم الجامعة (انقر للكتابة)'));
+          wrap.appendChild(makeCoverField('cover-faculty', 'faculty', 'اسم الكلية والقسم'));
+          wrap.appendChild(makeCoverField('cover-badge', 'badge', 'حلقة بحث في مادة ...'));
+
+          const divLine = document.createElement('div');
+          divLine.className = 'cover-divider';
+          wrap.appendChild(divLine);
+
+          wrap.appendChild(makeCoverField('cover-title', 'title', 'عنوان حلقة البحث الرئيسي'));
+          wrap.appendChild(makeCoverField('cover-subtitle', 'subtitle', 'ملخص تعريفي قصير عن موضوع البحث وأهدافه (اختياري)'));
+          wrap.appendChild(makeCoverField('cover-axes', 'axes', 'محاور البحث الرئيسية (اختياري)'));
+
+          const g1 = document.createElement('div');
+          g1.className = 'cover-meta-group';
+          g1.appendChild(makeCoverField('cover-meta-label', 'studentLabel', 'إعداد الطالب'));
+          g1.appendChild(makeCoverField('cover-meta-value', 'studentName', 'اكتب اسم الطالب هنا'));
+          wrap.appendChild(g1);
+
+          const g2 = document.createElement('div');
+          g2.className = 'cover-meta-group';
+          g2.appendChild(makeCoverField('cover-meta-label', 'supervisorLabel', 'إشراف الدكتور'));
+          g2.appendChild(makeCoverField('cover-meta-value', 'supervisorName', 'اكتب اسم الدكتور المشرف'));
+          wrap.appendChild(g2);
+
+          const foot = document.createElement('div');
+          foot.className = 'cover-footer-meta';
+          foot.appendChild(makeCoverField('', 'subject', 'المادة الدراسية'));
+          foot.appendChild(makeCoverField('', 'year', 'السنة الدراسية (مثال: 2026 / 2027)'));
+          wrap.appendChild(foot);
+
+          pageEl.appendChild(wrap);
+        } else {
+          const blocksWrap = document.createElement('div');
+          blocksWrap.className = 'content-blocks';
+
+          (pageObj.blocks || []).forEach(blk => {
+            const box = document.createElement('div');
+            box.className = `doc-block block-${blk.type}` + (!isPrint && blk.id === selectedBlockId ? ' selected' : '');
+            box.dataset.blockId = blk.id;
+
+            if (!isPrint) {
+              const tb = document.createElement('div');
+              tb.className = 'block-toolbar';
+              let extraBtn = blk.type === 'table' ? `<button class="blk-btn" data-act="addRow" title="إضافة صف للجدول">+ صف</button>` : '';
+              tb.innerHTML = `
+                <button class="blk-btn" data-act="up" title="تحريك لأعلى">↑</button>
+                <button class="blk-btn" data-act="down" title="تحريك لأسفل">↓</button>
+                ${extraBtn}
+                <button class="blk-btn" data-act="dup" title="تكرار">نسخ</button>
+                <button class="blk-btn blk-btn-del" data-act="del" title="حذف">حذف</button>
+              `;
+              tb.addEventListener('click', (e) => {
+                const act = e.target.closest('button')?.dataset.act;
+                if (!act) return;
+                e.stopPropagation();
+                handleBlockAction(blk.id, act);
+              });
+              box.appendChild(tb);
+
+              box.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (selectedBlockId !== blk.id || selectedOverlayId !== null) {
+                  selectedBlockId = blk.id;
+                  selectedOverlayId = null;
+                  syncSelectionVisuals();
+                  if (activeDrawerTab === 'format') renderDrawerContent();
+                }
+              });
+            }
+
+            if (blk.type === 'divider') {
+              const hr = document.createElement('div');
+              hr.className = 'block-divider-line';
+              box.appendChild(hr);
+            } else if (blk.type === 'list') {
+              const listEl = document.createElement(blk.ordered ? 'ol' : 'ul');
+              listEl.className = 'block-list';
+              applyBlockTypography(listEl, blk, doc);
+              (blk.items || ['عنصر جديد']).forEach(itemText => {
+                const li = document.createElement('li');
+                li.textContent = itemText;
+                listEl.appendChild(li);
+              });
+              if (!isPrint) {
+                listEl.contentEditable = 'true';
+                listEl.addEventListener('input', () => {
+                  const lis = Array.from(listEl.querySelectorAll('li'));
+                  blk.items = lis.length ? lis.map(li => li.textContent) : [listEl.textContent];
+                  updateStats();
+                  scheduleAutoSave();
+                });
+              }
+              box.appendChild(listEl);
+            } else if (blk.type === 'table') {
+              const table = document.createElement('table');
+              table.className = 'block-table';
+              applyBlockTypography(table, blk, doc);
+              const rows = blk.rows || [['العمود 1', 'العمود 2'], ['', '']];
+              rows.forEach((row, rIdx) => {
+                const tr = document.createElement('tr');
+                row.forEach((cellVal, cIdx) => {
+                  const cell = document.createElement(rIdx === 0 ? 'th' : 'td');
+                  cell.textContent = cellVal;
+                  if (!isPrint) {
+                    cell.contentEditable = 'true';
+                    cell.addEventListener('input', () => {
+                      blk.rows[rIdx][cIdx] = cell.textContent;
+                      updateStats();
+                      scheduleAutoSave();
+                    });
+                  }
+                  tr.appendChild(cell);
+                });
+                table.appendChild(tr);
+              });
+              box.appendChild(table);
+            } else {
+              const ed = document.createElement('div');
+              ed.className = 'block-editable';
+              ed.textContent = blk.text || '';
+              if (!isPrint) {
+                const defaultPh = blk.type === 'h1' ? 'اكتب العنوان الرئيسي...' :
+                                  blk.type === 'h2' ? 'اكتب العنوان الفرعي...' :
+                                  blk.type === 'ref' ? '[1] اسم المؤلف، عنوان المرجع، سنة النشر...' :
+                                  'اكتب الفقرة هنا...';
+                ed.setAttribute('data-placeholder', blk.placeholder || defaultPh);
+              }
+              applyBlockTypography(ed, blk, doc);
+              if (!isPrint) {
+                ed.contentEditable = 'true';
+                ed.addEventListener('input', () => {
+                  blk.text = ed.textContent;
+                  updateStats();
+                  scheduleAutoSave();
+                });
+              }
+              box.appendChild(ed);
+            }
+
+            blocksWrap.appendChild(box);
+          });
+
+          // Quick One-Tap Add Row on Content Pages
+          if (!isPrint) {
+            const quickRow = document.createElement('div');
+            quickRow.className = 'quick-add-row';
+            const btnH = document.createElement('button');
+            btnH.className = 'quick-add-pill';
+            btnH.textContent = '+ عنوان';
+            btnH.addEventListener('click', (e) => { e.stopPropagation(); addBlock('h1'); });
+
+            const btnP = document.createElement('button');
+            btnP.className = 'quick-add-pill';
+            btnP.textContent = '+ فقرة';
+            btnP.addEventListener('click', (e) => { e.stopPropagation(); addBlock('p'); });
+
+            const btnL = document.createElement('button');
+            btnL.className = 'quick-add-pill';
+            btnL.textContent = '+ قائمة';
+            btnL.addEventListener('click', (e) => { e.stopPropagation(); addBlock('list'); });
+
+            quickRow.appendChild(btnH);
+            quickRow.appendChild(btnP);
+            quickRow.appendChild(btnL);
+            blocksWrap.appendChild(quickRow);
+          }
+
+          pageEl.appendChild(blocksWrap);
+
+          if (doc.footerText || doc.showPageNumbers) {
+            const footer = document.createElement('div');
+            footer.className = 'a4-footer';
+            const parts = [];
+            if (doc.footerText) parts.push(doc.footerText);
+            else if (doc.cover.university || doc.cover.subject) {
+              const autoFoot = [doc.cover.university, doc.cover.subject].filter(Boolean).join(' | ');
+              if (autoFoot) parts.push(autoFoot);
+            }
+            if (doc.showPageNumbers) parts.push(String(pageIndex + 1));
+            footer.textContent = parts.join('  |  ');
+            pageEl.appendChild(footer);
+          }
+        }
+
+        // Movable Overlays
+        (pageObj.overlays || []).forEach(ov => {
+          const item = document.createElement('div');
+          item.className = 'overlay-item' + (!isPrint && ov.id === selectedOverlayId ? ' selected' : '');
+          item.dataset.overlayId = ov.id;
+          item.style.left = ov.x + 'px';
+          item.style.top = ov.y + 'px';
+          item.style.width = ov.width + 'px';
+          item.style.transform = `rotate(${ov.rotation || 0}deg)`;
+          item.style.opacity = (ov.opacity !== undefined ? ov.opacity : 100) / 100;
+
+          if (!isPrint) {
+            const badge = document.createElement('div');
+            badge.className = 'overlay-drag-badge';
+            badge.textContent = 'اسحب للتحريك';
+            item.appendChild(badge);
+          }
+
+          if (ov.kind === 'image') {
+            const img = document.createElement('img');
+            img.src = ov.src;
+            img.alt = 'صورة مضافة';
+            item.appendChild(img);
+          } else {
+            const holder = document.createElement('div');
+            holder.innerHTML = buildStampSvg(ov);
+            item.appendChild(holder);
+          }
+
+          if (!isPrint) {
+            attachOverlayDrag(item, ov);
+          }
+
+          pageEl.appendChild(item);
+        });
+      }
+
+      function applyBlockTypography(el, blk, doc) {
+        el.style.fontSize = (blk.size || doc.baseFontSize || 16) + 'px';
+        el.style.lineHeight = String(doc.lineHeight || 1.85);
+        el.style.textAlign = blk.align || 'right';
+        if (blk.color) el.style.color = blk.color;
+        if (blk.bold) el.style.fontWeight = '800';
+        if (blk.italic) el.style.fontStyle = 'italic';
+        if (blk.underline) el.style.textDecoration = 'underline';
+      }
+
+      function attachOverlayDrag(el, ov) {
+        let dragging = false;
+        let startX = 0, startY = 0;
+        let origX = 0, origY = 0;
+
+        el.addEventListener('pointerdown', (e) => {
+          e.stopPropagation();
+          selectedOverlayId = ov.id;
+          selectedBlockId = null;
+          syncSelectionVisuals();
+
+          dragging = true;
+          startX = e.clientX;
+          startY = e.clientY;
+          origX = ov.x;
+          origY = ov.y;
+          try { el.setPointerCapture(e.pointerId); } catch (_) {}
+        });
+
+        el.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          e.preventDefault();
+          const dx = (e.clientX - startX) / currentScale;
+          const dy = (e.clientY - startY) / currentScale;
+          ov.x = Math.max(-20, Math.min(A4_WIDTH - 40, Math.round(origX + dx)));
+          ov.y = Math.max(-20, Math.min(A4_HEIGHT - 40, Math.round(origY + dy)));
+          el.style.left = ov.x + 'px';
+          el.style.top = ov.y + 'px';
+        });
+
+        const endDrag = (e) => {
+          if (!dragging) return;
+          dragging = false;
+          try { el.releasePointerCapture(e.pointerId); } catch (_) {}
+          scheduleAutoSave();
+        };
+
+        el.addEventListener('pointerup', endDrag);
+        el.addEventListener('pointercancel', endDrag);
+      }
+
+      function syncSelectionVisuals() {
+        const pageEl = document.getElementById('a4Page');
+        pageEl.querySelectorAll('.doc-block').forEach(el => {
+          el.classList.toggle('selected', el.dataset.blockId === selectedBlockId);
+        });
+        pageEl.querySelectorAll('.overlay-item').forEach(el => {
+          el.classList.toggle('selected', el.dataset.overlayId === selectedOverlayId);
+        });
+        updateOverlayControlsBar();
+      }
+
+      function updateOverlayControlsBar() {
+        const bar = document.getElementById('overlayControlsBar');
+        const pg = getPage();
+        const ov = (pg.overlays || []).find(o => o.id === selectedOverlayId);
+        if (!ov) {
+          bar.classList.remove('show');
+          return;
+        }
+        bar.classList.add('show');
+        document.getElementById('ovSizeRange').value = ov.width;
+        document.getElementById('ovSizeVal').textContent = ov.width + 'px';
+        document.getElementById('ovRotateRange').value = ov.rotation || 0;
+        document.getElementById('ovRotateVal').textContent = (ov.rotation || 0) + '°';
+        const op = ov.opacity !== undefined ? ov.opacity : 100;
+        document.getElementById('ovOpacityRange').value = op;
+        document.getElementById('ovOpacityVal').textContent = op + '%';
+      }
+
+      function handleBlockAction(blockId, act) {
+        const pg = getPage();
+        if (!pg.blocks) return;
+        const idx = pg.blocks.findIndex(b => b.id === blockId);
+        if (idx === -1) return;
+
+        pushUndo();
+        if (act === 'up' && idx > 0) {
+          const tmp = pg.blocks[idx - 1];
+          pg.blocks[idx - 1] = pg.blocks[idx];
+          pg.blocks[idx] = tmp;
+        } else if (act === 'down' && idx < pg.blocks.length - 1) {
+          const tmp = pg.blocks[idx + 1];
+          pg.blocks[idx + 1] = pg.blocks[idx];
+          pg.blocks[idx] = tmp;
+        } else if (act === 'addRow' && pg.blocks[idx].type === 'table') {
+          const cols = (pg.blocks[idx].rows && pg.blocks[idx].rows[0]) ? pg.blocks[idx].rows[0].length : 3;
+          pg.blocks[idx].rows.push(Array(cols).fill(''));
+        } else if (act === 'dup') {
+          const copy = JSON.parse(JSON.stringify(pg.blocks[idx]));
+          copy.id = uid('b');
+          pg.blocks.splice(idx + 1, 0, copy);
+          selectedBlockId = copy.id;
+        } else if (act === 'del') {
+          pg.blocks.splice(idx, 1);
+          selectedBlockId = null;
+        }
+        saveState(false);
+        renderAll();
+      }
+
+      function renderAll() {
+        const doc = getDoc();
+        const pg = getPage();
+        document.getElementById('docTitleInput').value = doc.title;
+        renderPagePills();
+        renderPageInto(document.getElementById('a4Page'), doc, pg, activePageIndex, false);
+        updateA4Scale();
+        updateStats();
+        updateOverlayControlsBar();
+        updateHistoryBtns();
+        if (activeDrawerTab) renderDrawerContent();
+      }
+
+      function openDrawer(tab) {
+        if (activeDrawerTab === tab) {
+          closeDrawer();
+          return;
+        }
+        activeDrawerTab = tab;
+        document.querySelectorAll('.dock-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tab);
+        });
+        document.getElementById('drawerBackdrop').classList.add('open');
+        const drawer = document.getElementById('toolDrawer');
+        drawer.classList.add('open');
+        drawer.setAttribute('aria-hidden', 'false');
+        renderDrawerContent();
+      }
+
+      function closeDrawer() {
+        activeDrawerTab = null;
+        document.querySelectorAll('.dock-btn').forEach(btn => btn.classList.remove('active'));
+        document.getElementById('drawerBackdrop').classList.remove('open');
+        const drawer = document.getElementById('toolDrawer');
+        drawer.classList.remove('open');
+        drawer.setAttribute('aria-hidden', 'true');
+      }
+
+      function getSelectedBlock() {
+        const pg = getPage();
+        if (!pg.blocks || !selectedBlockId) return null;
+        return pg.blocks.find(b => b.id === selectedBlockId) || null;
+      }
+
+      function renderDrawerContent() {
+        const titleEl = document.getElementById('drawerTitle');
+        const body = document.getElementById('drawerBody');
+        const doc = getDoc();
+        const pg = getPage();
+        body.innerHTML = '';
+
+        if (activeDrawerTab === 'format') {
+          const blk = getSelectedBlock();
+          titleEl.textContent = blk ? 'تنسيق الفقرة المحددة والخطوط' : 'الخطوط والتنسيق العام';
+
+          const fontGroup = document.createElement('div');
+          fontGroup.className = 'field-group';
+          fontGroup.innerHTML = `<div class="field-label"><span>نوع الخط</span><span style="color:var(--accent)">${doc.fontFamily}</span></div>`;
+          const fontGrid = document.createElement('div');
+          fontGrid.className = 'grid-2';
+          FONTS.forEach(f => {
+            const btn = document.createElement('button');
+            btn.className = 'chip-btn chip-btn-row' + (doc.fontFamily === f.id ? ' active' : '');
+            btn.style.fontFamily = `'${f.id}', sans-serif`;
+            btn.textContent = f.label;
+            btn.addEventListener('click', () => {
+              pushUndo();
+              doc.fontFamily = f.id;
+              saveState(false);
+              renderAll();
+            });
+            fontGrid.appendChild(btn);
+          });
+          fontGroup.appendChild(fontGrid);
+          body.appendChild(fontGroup);
+
+          const curSize = blk ? (blk.size || doc.baseFontSize) : doc.baseFontSize;
+          const sizeGroup = document.createElement('div');
+          sizeGroup.className = 'field-group';
+          sizeGroup.innerHTML = `
+            <div class="field-label">
+              <span>${blk ? 'حجم خط العنصر المحدد' : 'حجم الخط الافتراضي'}</span>
+              <strong id="sizeReadout" style="color:var(--accent)">${curSize} px</strong>
+            </div>
+            <input type="range" id="fontSizeSlider" min="12" max="34" value="${curSize}" style="width:100%; accent-color:var(--accent);" />
+          `;
+          body.appendChild(sizeGroup);
+          sizeGroup.querySelector('#fontSizeSlider').addEventListener('input', (e) => {
+            const val = parseInt(e.target.value, 10);
+            sizeGroup.querySelector('#sizeReadout').textContent = val + ' px';
+            if (blk) blk.size = val;
+            else doc.baseFontSize = val;
+            renderPageInto(document.getElementById('a4Page'), doc, pg, activePageIndex, false);
+            scheduleAutoSave();
+          });
+
+          const styleGroup = document.createElement('div');
+          styleGroup.className = 'field-group';
+          styleGroup.innerHTML = `<div class="field-label"><span>النمط والمحاذاة</span><span style="font-size:10.5px; color:var(--ink-muted)">${blk ? 'يطبق على الفقرة المحددة' : 'انقر على فقرة أولاً'}</span></div>`;
+          const styleRow = document.createElement('div');
+          styleRow.className = 'grid-4';
+          [
+            { key: 'bold', label: 'عريض B' },
+            { key: 'italic', label: 'مائل I' },
+            { key: 'underline', label: 'مسطر U' },
+            { key: 'resetColor', label: 'افتراضي' }
+          ].forEach(st => {
+            const btn = document.createElement('button');
+            btn.className = 'chip-btn' + (blk && blk[st.key] ? ' active' : '');
+            btn.textContent = st.label;
+            btn.addEventListener('click', () => {
+              if (!blk) { showToast('انقر على أي فقرة أو عنوان في الصفحة أولاً'); return; }
+              pushUndo();
+              if (st.key === 'resetColor') blk.color = '';
+              else blk[st.key] = !blk[st.key];
+              saveState(false);
+              renderAll();
+            });
+            styleRow.appendChild(btn);
+          });
+          styleGroup.appendChild(styleRow);
+
+          const alignRow = document.createElement('div');
+          alignRow.className = 'grid-4';
+          alignRow.style.marginTop = '6px';
+          [
+            { id: 'right', label: 'يمين' },
+            { id: 'center', label: 'وسط' },
+            { id: 'left', label: 'يسار' },
+            { id: 'justify', label: 'ضبط' }
+          ].forEach(al => {
+            const btn = document.createElement('button');
+            btn.className = 'chip-btn' + (blk && blk.align === al.id ? ' active' : '');
+            btn.textContent = al.label;
+            btn.addEventListener('click', () => {
+              if (!blk) { showToast('انقر على أي فقرة في الصفحة أولاً'); return; }
+              pushUndo();
+              blk.align = al.id;
+              saveState(false);
+              renderAll();
+            });
+            alignRow.appendChild(btn);
+          });
+          styleGroup.appendChild(alignRow);
+          body.appendChild(styleGroup);
+
+          const colorGroup = document.createElement('div');
+          colorGroup.className = 'field-group';
+          colorGroup.innerHTML = `<div class="field-label"><span>لون النص</span></div>`;
+          const swRow = document.createElement('div');
+          swRow.className = 'swatch-row';
+          TEXT_COLORS.forEach(c => {
+            const sw = document.createElement('button');
+            sw.className = 'color-swatch' + (blk && blk.color === c ? ' active' : '');
+            sw.style.background = c;
+            sw.setAttribute('aria-label', 'لون ' + c);
+            sw.addEventListener('click', () => {
+              if (!blk) { showToast('انقر على فقرة أو عنوان لتغيير لونه'); return; }
+              pushUndo();
+              blk.color = c;
+              saveState(false);
+              renderAll();
+            });
+            swRow.appendChild(sw);
+          });
+          colorGroup.appendChild(swRow);
+          body.appendChild(colorGroup);
+
+          const lhGroup = document.createElement('div');
+          lhGroup.className = 'field-group';
+          lhGroup.innerHTML = `
+            <div class="field-label"><span>تباعد الأسطر</span><strong id="lhVal">${doc.lineHeight}</strong></div>
+            <input type="range" id="lhSlider" min="1.3" max="2.5" step="0.05" value="${doc.lineHeight}" style="width:100%; accent-color:var(--accent);" />
+          `;
+          body.appendChild(lhGroup);
+          lhGroup.querySelector('#lhSlider').addEventListener('input', (e) => {
+            doc.lineHeight = parseFloat(e.target.value);
+            lhGroup.querySelector('#lhVal').textContent = doc.lineHeight;
+            renderPageInto(document.getElementById('a4Page'), doc, pg, activePageIndex, false);
+            scheduleAutoSave();
+          });
+        }
+
+        else if (activeDrawerTab === 'insert') {
+          titleEl.textContent = 'إضافة عناصر، عناوين، طابع أو صورة';
+
+          const blkGroup = document.createElement('div');
+          blkGroup.className = 'field-group';
+          blkGroup.innerHTML = `<div class="field-label"><span>عناصر الصفحة</span></div>`;
+          const blkGrid = document.createElement('div');
+          blkGrid.className = 'grid-3';
+
+          const insertActions = [
+            { tag: 'H1', label: 'عنوان رئيسي', fn: () => addBlock('h1') },
+            { tag: 'H2', label: 'عنوان فرعي', fn: () => addBlock('h2') },
+            { tag: 'نص', label: 'فقرة نصية', fn: () => addBlock('p') },
+            { tag: 'قائمة', label: 'تعداد نقطي', fn: () => addBlock('list') },
+            { tag: 'جدول', label: 'جدول منسّق', fn: () => addBlock('table') },
+            { tag: '[1]', label: 'مرجع أكاديمي', fn: () => addBlock('ref') },
+            { tag: '―', label: 'خط فاصل', fn: () => addBlock('divider') },
+            { tag: 'صورة', label: 'إدراج صورة', fn: () => document.getElementById('imageFileInput').click() }
+          ];
+
+          insertActions.forEach(item => {
+            const btn = document.createElement('button');
+            btn.className = 'chip-btn';
+            btn.innerHTML = `<span style="font-size:13px; font-weight:800; color:var(--accent)">${item.tag}</span><span>${item.label}</span>`;
+            btn.addEventListener('click', item.fn);
+            blkGrid.appendChild(btn);
+          });
+          blkGroup.appendChild(blkGrid);
+          body.appendChild(blkGroup);
+
+          const stampGroup = document.createElement('div');
+          stampGroup.className = 'field-group stamp-panel';
+          stampGroup.innerHTML = `
+            <div class="field-label"><span>إنشاء طابع / ختم قابل للتحريك</span></div>
+            <div class="grid-2">
+              <input type="text" id="stMain" class="text-input" value="${escapeHtml(doc.cover.university || '')}" placeholder="النص العلوي (اسم الجامعة)" />
+              <input type="text" id="stSub" class="text-input" value="${escapeHtml(doc.cover.faculty || '')}" placeholder="النص الأوسط (الكلية)" />
+            </div>
+            <div class="grid-2" style="margin-top:6px;">
+              <input type="text" id="stBot" class="text-input" value="حلقة بحث" placeholder="النص السفلي" />
+              <select id="stStyle" class="select-input">
+                <option value="circle">ختم دائري</option>
+                <option value="rect">طابع مستطيل</option>
+                <option value="badge">شارة رسمية</option>
+              </select>
+            </div>
+            <div class="swatch-row" style="margin-top:8px;" id="stampColorRow"></div>
+            <button class="primary-action-btn" id="btnAddStampNow" style="margin-top:8px;">إضافة الطابع على الصفحة</button>
+          `;
+          body.appendChild(stampGroup);
+
+          let chosenStampColor = '#1e3a5f';
+          const stColors = ['#1e3a5f', '#0f766e', '#dc2626', '#1d4ed8', '#111827'];
+          const stRow = stampGroup.querySelector('#stampColorRow');
+          stColors.forEach(c => {
+            const sw = document.createElement('button');
+            sw.className = 'color-swatch' + (c === chosenStampColor ? ' active' : '');
+            sw.style.background = c;
+            sw.addEventListener('click', () => {
+              chosenStampColor = c;
+              stRow.querySelectorAll('.color-swatch').forEach(x => x.classList.remove('active'));
+              sw.classList.add('active');
+            });
+            stRow.appendChild(sw);
+          });
+
+          stampGroup.querySelector('#btnAddStampNow').addEventListener('click', () => {
+            pushUndo();
+            const currentPg = getPage();
+            if (!currentPg.overlays) currentPg.overlays = [];
+            const ov = {
+              id: uid('ov'),
+              kind: 'stamp',
+              stampStyle: stampGroup.querySelector('#stStyle').value,
+              mainText: stampGroup.querySelector('#stMain').value.trim() || 'اسم الجامعة',
+              subText: stampGroup.querySelector('#stSub').value.trim() || 'الكلية / القسم',
+              bottomText: stampGroup.querySelector('#stBot').value.trim() || 'حلقة بحث',
+              color: chosenStampColor,
+              x: 90,
+              y: 120,
+              width: 170,
+              rotation: -8,
+              opacity: 90
+            };
+            currentPg.overlays.push(ov);
+            selectedOverlayId = ov.id;
+            selectedBlockId = null;
+            saveState(false);
+            closeDrawer();
+            renderAll();
+            showToast('تمت إضافة الطابع — اسحبه بإصبعك لأي مكان');
+          });
+        }
+
+        else if (activeDrawerTab === 'cover') {
+          titleEl.textContent = 'بيانات الغلاف، الإطار والألوان';
+
+          const themeGroup = document.createElement('div');
+          themeGroup.className = 'field-group';
+          themeGroup.innerHTML = `<div class="field-label"><span>ألوان التنسيق الأكاديمي</span></div>`;
+          const themeGrid = document.createElement('div');
+          themeGrid.className = 'grid-2';
+          THEMES.forEach(t => {
+            const btn = document.createElement('button');
+            btn.className = 'chip-btn chip-btn-row' + (doc.theme === t.id ? ' active' : '');
+            btn.innerHTML = `<span style="width:12px;height:12px;border-radius:3px;background:${t.p};display:inline-block;"></span><span>${t.label}</span>`;
+            btn.addEventListener('click', () => {
+              pushUndo();
+              doc.theme = t.id;
+              saveState(false);
+              renderAll();
+            });
+            themeGrid.appendChild(btn);
+          });
+          themeGroup.appendChild(themeGrid);
+          body.appendChild(themeGroup);
+
+          const borderGroup = document.createElement('div');
+          borderGroup.className = 'field-group';
+          borderGroup.innerHTML = `<div class="field-label"><span>إطار صفحة A4</span></div>`;
+          const bGrid = document.createElement('div');
+          bGrid.className = 'grid-4';
+          BORDERS.forEach(b => {
+            const btn = document.createElement('button');
+            btn.className = 'chip-btn' + (doc.border === b.id ? ' active' : '');
+            btn.textContent = b.label;
+            btn.addEventListener('click', () => {
+              pushUndo();
+              doc.border = b.id;
+              saveState(false);
+              renderAll();
+            });
+            bGrid.appendChild(btn);
+          });
+          borderGroup.appendChild(bGrid);
+          body.appendChild(borderGroup);
+
+          const coverFields = [
+            { k: 'university', l: 'اسم الجامعة' },
+            { k: 'faculty', l: 'الكلية / القسم' },
+            { k: 'badge', l: 'نوع البحث (مثال: حلقة بحث في ...)' },
+            { k: 'title', l: 'عنوان البحث الرئيسي' },
+            { k: 'studentName', l: 'اسم الطالب' },
+            { k: 'supervisorName', l: 'اسم الدكتور المشرف' },
+            { k: 'subject', l: 'المادة الدراسية' },
+            { k: 'year', l: 'السنة الدراسية' }
+          ];
+          const covWrap = document.createElement('div');
+          covWrap.className = 'field-group';
+          covWrap.innerHTML = `<div class="field-label"><span>تعبئة بيانات الغلاف والتذييل</span></div>`;
+          coverFields.forEach(f => {
+            const inp = document.createElement('input');
+            inp.className = 'text-input';
+            inp.placeholder = f.l;
+            inp.value = doc.cover[f.k] || '';
+            inp.addEventListener('input', () => {
+              doc.cover[f.k] = inp.value;
+              if (f.k === 'title' && inp.value.trim()) {
+                doc.title = inp.value.trim();
+                document.getElementById('docTitleInput').value = doc.title;
+              }
+              renderPageInto(document.getElementById('a4Page'), doc, pg, activePageIndex, false);
+              scheduleAutoSave();
+            });
+            covWrap.appendChild(inp);
+          });
+
+          const footInp = document.createElement('input');
+          footInp.className = 'text-input';
+          footInp.placeholder = 'تذييل الصفحات (مثال: اسم الجامعة | المادة)';
+          footInp.value = doc.footerText || '';
+          footInp.addEventListener('input', () => {
+            doc.footerText = footInp.value;
+            renderPageInto(document.getElementById('a4Page'), doc, pg, activePageIndex, false);
+            scheduleAutoSave();
+          });
+          covWrap.appendChild(footInp);
+          body.appendChild(covWrap);
+        }
+
+        else if (activeDrawerTab === 'docs') {
+          titleEl.textContent = 'الصفحات وبحوثي المحفوظة';
+
+          const pgActions = document.createElement('div');
+          pgActions.className = 'grid-2';
+          const btnAdd = document.createElement('button');
+          btnAdd.className = 'primary-action-btn';
+          btnAdd.textContent = '+ صفحة A4 جديدة';
+          btnAdd.addEventListener('click', () => { addNewPage(); closeDrawer(); });
+          pgActions.appendChild(btnAdd);
+
+          const btnDelPg = document.createElement('button');
+          btnDelPg.className = 'secondary-action-btn';
+          btnDelPg.style.borderColor = '#fca5a5';
+          btnDelPg.style.color = '#dc2626';
+          btnDelPg.style.background = '#fef2f2';
+          btnDelPg.textContent = 'حذف الصفحة الحالية';
+          btnDelPg.addEventListener('click', () => {
+            if (pg.type === 'cover') {
+              showToast('لا يمكن حذف صفحة الغلاف الرئيسية');
+              return;
+            }
+            if (doc.pages.length <= 2) {
+              showToast('يجب أن يحتوي البحث على صفحة محتوى واحدة على الأقل');
+              return;
+            }
+            openModal('حذف الصفحة الحالية', 'سيتم حذف جميع النصوص والطوابع الموجودة في هذه الصفحة فقط.', [
+              { label: 'إلغاء', primary: false },
+              {
+                label: 'حذف الصفحة',
+                primary: true,
+                onClick: () => {
+                  pushUndo();
+                  doc.pages.splice(activePageIndex, 1);
+                  activePageIndex = Math.max(0, activePageIndex - 1);
+                  selectedBlockId = null;
+                  selectedOverlayId = null;
+                  saveState(false);
+                  renderAll();
+                  showToast('تم حذف الصفحة');
+                }
+              }
+            ]);
+          });
+          pgActions.appendChild(btnDelPg);
+          body.appendChild(pgActions);
+
+          const docsHeader = document.createElement('div');
+          docsHeader.className = 'field-label';
+          docsHeader.style.marginTop = '6px';
+          docsHeader.innerHTML = `<span>بحوثي المحفوظة على هذا الجهاز (${appState.docs.length})</span>`;
+          body.appendChild(docsHeader);
+
+          appState.docs.forEach(d => {
+            const card = document.createElement('div');
+            card.className = 'doc-item-card' + (d.id === appState.activeDocId ? ' current' : '');
+            const info = document.createElement('div');
+            info.style.flex = '1';
+            info.style.cursor = 'pointer';
+            info.innerHTML = `<div style="font-size:13px;font-weight:700;color:var(--ink)">${escapeHtml(d.title)}</div><div style="font-size:11px;color:var(--ink-muted)">${d.pages.length} صفحات A4</div>`;
+            info.addEventListener('click', () => {
+              appState.activeDocId = d.id;
+              activePageIndex = 0;
+              selectedBlockId = null;
+              selectedOverlayId = null;
+              undoStack = [];
+              redoStack = [];
+              saveState(false);
+              closeDrawer();
+              renderAll();
+              showToast('تم فتح البحث');
+            });
+            card.appendChild(info);
+
+            if (appState.docs.length > 1) {
+              const delBtn = document.createElement('button');
+              delBtn.className = 'dev-link-btn';
+              delBtn.style.color = '#dc2626';
+              delBtn.textContent = 'حذف';
+              delBtn.addEventListener('click', () => {
+                openModal('حذف البحث', `هل تريد حذف "${d.title}" نهائياً من جهازك؟`, [
+                  { label: 'إلغاء', primary: false },
+                  {
+                    label: 'حذف',
+                    primary: true,
+                    onClick: () => {
+                      appState.docs = appState.docs.filter(x => x.id !== d.id);
+                      if (appState.activeDocId === d.id) appState.activeDocId = appState.docs[0].id;
+                      activePageIndex = 0;
+                      saveState(false);
+                      renderAll();
+                    }
+                  }
+                ]);
+              });
+              card.appendChild(delBtn);
+            }
+            body.appendChild(card);
+          });
+
+          const btnNewDoc = document.createElement('button');
+          btnNewDoc.className = 'secondary-action-btn';
+          btnNewDoc.textContent = '+ إنشاء حلقة بحث جديدة فارغة';
+          btnNewDoc.addEventListener('click', () => {
+            const newDoc = createBlankDoc('حلقة بحث ' + (appState.docs.length + 1));
+            appState.docs.unshift(newDoc);
+            appState.activeDocId = newDoc.id;
+            activePageIndex = 0;
+            undoStack = [];
+            redoStack = [];
+            saveState(false);
+            closeDrawer();
+            renderAll();
+            showToast('تم إنشاء حلقة بحث جديدة');
+          });
+          body.appendChild(btnNewDoc);
+        }
+
+        else if (activeDrawerTab === 'export') {
+          titleEl.textContent = 'حفظ الصفحة وحفظ الملف';
+
+          const infoNote = document.createElement('div');
+          infoNote.style.cssText = 'background:var(--surface-subtle); border:1px solid var(--border); color:var(--ink-secondary); padding:10px 12px; border-radius:9px; font-size:12px; line-height:1.65;';
+          infoNote.textContent = 'يُحفظ عملك تلقائياً على متصفح هاتفك فقط بخصوصية تامة، ولا يمكن لأي طالب آخر رؤية ما تكتبه.';
+          body.appendChild(infoNote);
+
+          const btnWord = document.createElement('button');
+          btnWord.className = 'accent-action-btn';
+          btnWord.textContent = 'حفظ الملف بصيغة Word (.doc)';
+          btnWord.addEventListener('click', exportWordDoc);
+          body.appendChild(btnWord);
+
+          const btnPdf = document.createElement('button');
+          btnPdf.className = 'primary-action-btn';
+          btnPdf.textContent = 'طباعة / حفظ الملف كـ PDF (صفحات A4)';
+          btnPdf.addEventListener('click', printAsPdf);
+          body.appendChild(btnPdf);
+
+          const btnPng = document.createElement('button');
+          btnPng.className = 'secondary-action-btn';
+          btnPng.textContent = 'حفظ الصفحة الحالية كصورة PNG';
+          btnPng.addEventListener('click', exportCurrentPagePng);
+          body.appendChild(btnPng);
+
+          const backupRow = document.createElement('div');
+          backupRow.className = 'grid-2';
+          const btnSaveJson = document.createElement('button');
+          btnSaveJson.className = 'chip-btn chip-btn-row';
+          btnSaveJson.textContent = 'نسخة احتياطية JSON';
+          btnSaveJson.addEventListener('click', exportJsonBackup);
+
+          const btnLoadJson = document.createElement('button');
+          btnLoadJson.className = 'chip-btn chip-btn-row';
+          btnLoadJson.textContent = 'استعادة نسخة JSON';
+          btnLoadJson.addEventListener('click', () => document.getElementById('jsonImportInput').click());
+
+          backupRow.appendChild(btnSaveJson);
+          backupRow.appendChild(btnLoadJson);
+          body.appendChild(backupRow);
+        }
+      }
+
+      function addBlock(type) {
+        const doc = getDoc();
+        let pg = getPage();
+        if (pg.type === 'cover') {
+          if (doc.pages.length < 2) addNewPage();
+          else activePageIndex = 1;
+          pg = getPage();
+          showToast('تم الانتقال لصفحة المحتوى');
+        }
+
+        pushUndo();
+        let newBlk;
+        if (type === 'h1') {
+          newBlk = { id: uid('b'), type: 'h1', text: '', placeholder: 'اكتب العنوان الرئيسي...', align: 'right', size: 21, color: '', bold: true, italic: false, underline: false };
+        } else if (type === 'h2') {
+          newBlk = { id: uid('b'), type: 'h2', text: '', placeholder: 'اكتب العنوان الفرعي...', align: 'right', size: 18, color: '', bold: true, italic: false, underline: false };
+        } else if (type === 'list') {
+          newBlk = { id: uid('b'), type: 'list', ordered: false, items: ['النقطة الأولى', 'النقطة الثانية'], align: 'right', size: doc.baseFontSize, color: '', bold: false, italic: false, underline: false };
+        } else if (type === 'table') {
+          newBlk = { id: uid('b'), type: 'table', rows: [['العمود 1', 'العمود 2', 'العمود 3'], ['', '', ''], ['', '', '']], align: 'right', size: 15, color: '', bold: false, italic: false, underline: false };
+        } else if (type === 'ref') {
+          const refCount = pg.blocks.filter(b => b.type === 'ref').length + 1;
+          newBlk = { id: uid('b'), type: 'ref', text: `[${refCount}] `, placeholder: `[${refCount}] اسم المؤلف، عنوان المرجع...`, align: 'right', size: 14, color: '', bold: false, italic: false, underline: false };
+        } else if (type === 'divider') {
+          newBlk = { id: uid('b'), type: 'divider' };
+        } else {
+          newBlk = { id: uid('b'), type: 'p', text: '', placeholder: 'اكتب الفقرة هنا...', align: 'justify', size: doc.baseFontSize, color: '', bold: false, italic: false, underline: false };
+        }
+
+        pg.blocks.push(newBlk);
+        selectedBlockId = newBlk.id;
+        selectedOverlayId = null;
+        saveState(false);
+        closeDrawer();
+        renderAll();
+      }
+
+      function exportWordDoc() {
+        const doc = getDoc();
+        const themeObj = THEMES.find(t => t.id === doc.theme) || THEMES[0];
+        let pagesHtml = '';
+
+        doc.pages.forEach((pg, idx) => {
+          const pageBreak = idx < doc.pages.length - 1 ? '<br clear="all" style="page-break-before:always" />' : '';
+          if (pg.type === 'cover') {
+            pagesHtml += `
+              <div style="text-align:center; padding:40px 20px; font-family:'${doc.fontFamily}', Arial, sans-serif;">
+                ${doc.cover.university ? `<p style="font-size:20pt; font-weight:bold; color:${themeObj.p}; margin:6px 0;">${escapeHtml(doc.cover.university)}</p>` : ''}
+                ${doc.cover.faculty ? `<p style="font-size:14pt; color:#64748b; margin:4px 0;">${escapeHtml(doc.cover.faculty)}</p>` : ''}
+                ${doc.cover.badge ? `<p style="font-size:16pt; font-weight:bold; color:${themeObj.a}; margin:8px 0 24px;">${escapeHtml(doc.cover.badge)}</p>` : ''}
+                <hr style="border:none; border-top:3px solid ${themeObj.a}; width:85%; margin:16px auto 32px;" />
+                ${doc.cover.title ? `<h1 style="font-size:22pt; color:${themeObj.p}; margin:16px 0 22px;">${escapeHtml(doc.cover.title)}</h1>` : ''}
+                ${doc.cover.subtitle ? `<p style="font-size:13pt; color:#475569; line-height:1.8; margin:12px 0;">${escapeHtml(doc.cover.subtitle)}</p>` : ''}
+                ${doc.cover.axes ? `<p style="font-size:12pt; color:#64748b; line-height:1.8; margin:12px 0 40px;">${escapeHtml(doc.cover.axes)}</p>` : ''}
+                ${doc.cover.studentName ? `<p style="font-size:13pt; font-weight:bold; color:${themeObj.a}; margin:4px 0;">${escapeHtml(doc.cover.studentLabel)}</p><p style="font-size:16pt; font-weight:bold; color:${themeObj.p}; margin:4px 0 20px;">${escapeHtml(doc.cover.studentName)}</p>` : ''}
+                ${doc.cover.supervisorName ? `<p style="font-size:13pt; font-weight:bold; color:${themeObj.a}; margin:4px 0;">${escapeHtml(doc.cover.supervisorLabel)}</p><p style="font-size:16pt; font-weight:bold; color:${themeObj.p}; margin:4px 0 36px;">${escapeHtml(doc.cover.supervisorName)}</p>` : ''}
+                ${doc.cover.subject ? `<p style="font-size:12pt; color:#64748b; margin:4px 0;">${escapeHtml(doc.cover.subject)}</p>` : ''}
+                ${doc.cover.year ? `<p style="font-size:12pt; color:#64748b; margin:4px 0;">${escapeHtml(doc.cover.year)}</p>` : ''}
+              </div>
+              ${pageBreak}
+            `;
+          } else {
+            let content = '';
+            (pg.blocks || []).forEach(b => {
+              const style = `text-align:${b.align || 'right'}; font-size:${Math.round((b.size || doc.baseFontSize) * 0.75)}pt; line-height:${doc.lineHeight || 1.8}; ${b.color ? 'color:' + b.color + ';' : ''} ${b.bold ? 'font-weight:bold;' : ''} ${b.italic ? 'font-style:italic;' : ''} ${b.underline ? 'text-decoration:underline;' : ''}`;
+              if (b.type === 'h1' && b.text) {
+                content += `<h2 style="color:${b.color || themeObj.p}; border-right:4px solid ${themeObj.a}; padding-right:10px; ${style}">${escapeHtml(b.text)}</h2>`;
+              } else if (b.type === 'h2' && b.text) {
+                content += `<h3 style="color:${b.color || themeObj.a}; ${style}">${escapeHtml(b.text)}</h3>`;
+              } else if (b.type === 'divider') {
+                content += `<hr style="border:none; border-top:2px solid ${themeObj.a}; margin:14px 0;" />`;
+              } else if (b.type === 'list') {
+                const tag = b.ordered ? 'ol' : 'ul';
+                content += `<${tag} style="${style}">` + (b.items || []).map(it => `<li>${escapeHtml(it)}</li>`).join('') + `</${tag}>`;
+              } else if (b.type === 'table') {
+                content += `<table border="1" cellspacing="0" cellpadding="6" style="width:100%; border-collapse:collapse; border-color:#cbd5e1; ${style}">` +
+                  (b.rows || []).map((r, ri) => `<tr>` + r.map(c => ri === 0 ? `<th style="background:#f1f5f9; color:${themeObj.p};">${escapeHtml(c)}</th>` : `<td>${escapeHtml(c)}</td>`).join('') + `</tr>`).join('') +
+                  `</table>`;
+              } else if (b.type === 'ref' && b.text) {
+                content += `<p style="background:#f8fafc; padding:6px 10px; border-right:3px solid ${themeObj.p}; ${style}">${escapeHtml(b.text)}</p>`;
+              } else if (b.text) {
+                content += `<p style="${style}">${escapeHtml(b.text)}</p>`;
+              }
+            });
+
+            (pg.overlays || []).forEach(ov => {
+              if (ov.kind === 'image' && ov.src) {
+                content += `<p style="text-align:center;"><img src="${ov.src}" width="${Math.min(ov.width, 450)}" /></p>`;
+              }
+            });
+
+            const autoFoot = doc.footerText || [doc.cover.university, doc.cover.subject].filter(Boolean).join(' | ');
+            const footText = [autoFoot, doc.showPageNumbers ? String(idx + 1) : ''].filter(Boolean).join(' | ');
+            pagesHtml += `
+              <div style="font-family:'${doc.fontFamily}', Arial, sans-serif;">
+                ${content}
+                ${footText ? `<p style="text-align:center; font-size:10pt; color:#64748b; border-top:1px solid #e2e8f0; padding-top:8px; margin-top:28px;">${escapeHtml(footText)}</p>` : ''}
+              </div>
+              ${pageBreak}
+            `;
+          }
+        });
+
+        const wordHtml = `
+          <html xmlns:o="urn:schemas-microsoft-com:office:office"
+                xmlns:w="urn:schemas-microsoft-com:office:word"
+                xmlns="http://www.w3.org/TR/REC-html40" dir="rtl" lang="ar">
+          <head>
+            <meta charset="utf-8" />
+            <title>${escapeHtml(doc.title)}</title>
+            <style>
+              @page WordSection1 { size: 21.0cm 29.7cm; margin: 2.0cm 2.0cm 2.0cm 2.0cm; }
+              div.WordSection1 { page: WordSection1; direction: rtl; }
+              body { font-family: '${doc.fontFamily}', 'Cairo', Arial, sans-serif; direction: rtl; }
+            </style>
+          </head>
+          <body><div class="WordSection1">${pagesHtml}</div></body>
+          </html>
+        `;
+
+        const blob = new Blob(['\ufeff' + wordHtml], { type: 'application/msword;charset=utf-8' });
+        const safeName = (doc.title || 'بحث_جامعي').replace(/[\\/:*?"<>|]/g, '_') + '.doc';
+        triggerDownload(blob, safeName);
+        saveState(false);
+        showToast('تم تنزيل ملف Word (.doc)');
+      }
+
+      function printAsPdf() {
+        const doc = getDoc();
+        const pc = document.getElementById('printContainer');
+        pc.innerHTML = '';
+        doc.pages.forEach((pg, idx) => {
+          const el = document.createElement('div');
+          renderPageInto(el, doc, pg, idx, true);
+          pc.appendChild(el);
+        });
+        saveState(false);
+        closeDrawer();
+        setTimeout(() => window.print(), 150);
+      }
+
+      function exportCurrentPagePng() {
+        saveState(false);
+        if (typeof window.html2canvas !== 'function') {
+          showToast('تم حفظ الصفحة على جهازك — يمكنك استخدام الطباعة لحفظ PDF');
+          return;
+        }
+        const doc = getDoc();
+        const pg = getPage();
+        showToast('جاري تجهيز صورة الصفحة A4...');
+
+        const tempHost = document.createElement('div');
+        tempHost.style.cssText = 'position:fixed; left:-9999px; top:0; width:794px; height:1123px; z-index:-1;';
+        const cleanPage = document.createElement('div');
+        renderPageInto(cleanPage, doc, pg, activePageIndex, true);
+        tempHost.appendChild(cleanPage);
+        document.body.appendChild(tempHost);
+
+        window.html2canvas(cleanPage, {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: '#ffffff',
+          width: A4_WIDTH,
+          height: A4_HEIGHT
+        }).then(canvas => {
+          document.body.removeChild(tempHost);
+          canvas.toBlob(blob => {
+            if (blob) {
+              const name = `${(doc.title || 'صفحة').replace(/[\\/:*?"<>|]/g, '_')}_صفحة_${activePageIndex + 1}.png`;
+              triggerDownload(blob, name);
+              showToast('تم حفظ الصفحة كصورة PNG');
+            }
+          }, 'image/png');
+        }).catch(() => {
+          if (tempHost.parentNode) document.body.removeChild(tempHost);
+          showToast('تم حفظ الصفحة محلياً');
+        });
+      }
+
+      function exportJsonBackup() {
+        const doc = getDoc();
+        const blob = new Blob([JSON.stringify(doc, null, 2)], { type: 'application/json;charset=utf-8' });
+        const safeName = (doc.title || 'نسخة_بحث').replace(/[\\/:*?"<>|]/g, '_') + '.json';
+        triggerDownload(blob, safeName);
+        showToast('تم حفظ النسخة الاحتياطية JSON');
+      }
+
+      function triggerDownload(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => {
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        }, 400);
+      }
+
+      function bindEvents() {
+        document.getElementById('docTitleInput').addEventListener('input', (e) => {
+          const doc = getDoc();
+          doc.title = e.target.value;
+          scheduleAutoSave();
+        });
+
+        document.getElementById('btnQuickSavePage').addEventListener('click', () => {
+          saveState(false);
+          openModal('حفظ الصفحة الحالية', 'تم حفظ تعديلات الصفحة تلقائياً على جهازك. هل ترغب بتحميلها كصورة PNG أيضاً؟', [
+            { label: 'حفظ فقط', primary: false },
+            { label: 'تحميل كصورة PNG', primary: true, onClick: exportCurrentPagePng }
+          ]);
+        });
+
+        document.getElementById('btnQuickSaveFile').addEventListener('click', () => openDrawer('export'));
+        document.getElementById('btnUndo').addEventListener('click', performUndo);
+        document.getElementById('btnRedo').addEventListener('click', performRedo);
+
+        document.getElementById('btnZoomCycle').addEventListener('click', () => {
+          if (zoomMode === 'fit') zoomMode = '1.25';
+          else if (zoomMode === '1.25') zoomMode = '1.5';
+          else zoomMode = 'fit';
+          updateA4Scale();
+          showToast(zoomMode === 'fit' ? 'ملائمة الصفحة للشاشة' : `تكبير ${Math.round(parseFloat(zoomMode) * 100)}%`);
+        });
+
+        const showDevModal = () => {
+          openModal(
+            'عن التطبيق والمطور',
+            'تطوير وبرمجة: علي الصالح\nطالب كلية تطبيقية — سنة أولى\n\nمحرر حلقات بحث جامعية مخصص للهواتف بصفحات A4 قياسية.\nجميع النصوص والملفات تُحفظ محلياً في متصفح هاتفك فقط ولا تتم مشاركتها مع أي طالب آخر.',
+            [{ label: 'إغلاق', primary: true }]
+          );
+        };
+        document.getElementById('btnAboutDev').addEventListener('click', showDevModal);
+        document.getElementById('btnDevDetails').addEventListener('click', showDevModal);
+
+        document.querySelectorAll('.dock-btn').forEach(btn => {
+          btn.addEventListener('click', () => openDrawer(btn.dataset.tab));
+        });
+
+        document.getElementById('btnCloseDrawer').addEventListener('click', closeDrawer);
+        document.getElementById('drawerBackdrop').addEventListener('click', closeDrawer);
+
+        document.getElementById('workspace').addEventListener('click', (e) => {
+          if (e.target.id === 'workspace' || e.target.id === 'a4Page' || e.target.id === 'a4Scaler') {
+            selectedBlockId = null;
+            selectedOverlayId = null;
+            syncSelectionVisuals();
+          }
+        });
+
+        document.getElementById('ovSizeRange').addEventListener('input', (e) => {
+          const ov = (getPage().overlays || []).find(o => o.id === selectedOverlayId);
+          if (!ov) return;
+          ov.width = parseInt(e.target.value, 10);
+          document.getElementById('ovSizeVal').textContent = ov.width + 'px';
+          const el = document.querySelector(`.overlay-item[data-overlay-id="${ov.id}"]`);
+          if (el) el.style.width = ov.width + 'px';
+          scheduleAutoSave();
+        });
+
+        document.getElementById('ovRotateRange').addEventListener('input', (e) => {
+          const ov = (getPage().overlays || []).find(o => o.id === selectedOverlayId);
+          if (!ov) return;
+          ov.rotation = parseInt(e.target.value, 10);
+          document.getElementById('ovRotateVal').textContent = ov.rotation + '°';
+          const el = document.querySelector(`.overlay-item[data-overlay-id="${ov.id}"]`);
+          if (el) el.style.transform = `rotate(${ov.rotation}deg)`;
+          scheduleAutoSave();
+        });
+
+        document.getElementById('ovOpacityRange').addEventListener('input', (e) => {
+          const ov = (getPage().overlays || []).find(o => o.id === selectedOverlayId);
+          if (!ov) return;
+          ov.opacity = parseInt(e.target.value, 10);
+          document.getElementById('ovOpacityVal').textContent = ov.opacity + '%';
+          const el = document.querySelector(`.overlay-item[data-overlay-id="${ov.id}"]`);
+          if (el) el.style.opacity = ov.opacity / 100;
+          scheduleAutoSave();
+        });
+
+        document.getElementById('btnDeleteOverlay').addEventListener('click', () => {
+          const pg = getPage();
+          pushUndo();
+          pg.overlays = (pg.overlays || []).filter(o => o.id !== selectedOverlayId);
+          selectedOverlayId = null;
+          saveState(false);
+          renderAll();
+          showToast('تم حذف العنصر');
+        });
+
+        document.getElementById('imageFileInput').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            pushUndo();
+            const pg = getPage();
+            if (!pg.overlays) pg.overlays = [];
+            const ov = {
+              id: uid('ov'),
+              kind: 'image',
+              src: reader.result,
+              x: 180,
+              y: 160,
+              width: 240,
+              rotation: 0,
+              opacity: 100
+            };
+            pg.overlays.push(ov);
+            selectedOverlayId = ov.id;
+            selectedBlockId = null;
+            saveState(false);
+            closeDrawer();
+            renderAll();
+            showToast('تمت إضافة الصورة — اسحبها للتحريك');
+          };
+          reader.readAsDataURL(file);
+          e.target.value = '';
+        });
+
+        document.getElementById('jsonImportInput').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const imported = JSON.parse(reader.result);
+              if (!imported || !Array.isArray(imported.pages) || !imported.cover) {
+                throw new Error('invalid');
+              }
+              imported.id = uid('doc');
+              appState.docs.unshift(imported);
+              appState.activeDocId = imported.id;
+              activePageIndex = 0;
+              saveState(false);
+              closeDrawer();
+              renderAll();
+              showToast('تمت استعادة البحث بنجاح');
+            } catch (_) {
+              showToast('الملف غير صالح، اختر ملف JSON صحيح');
+            }
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+
+        document.getElementById('appModal').addEventListener('click', (e) => {
+          if (e.target.id === 'appModal') closeModal();
+        });
+
+        window.addEventListener('resize', updateA4Scale);
+        window.addEventListener('beforeunload', () => saveState(false));
+      }
+
+      loadState();
+      bindEvents();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
